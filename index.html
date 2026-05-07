@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium</title>
+    <style>
+        /* UMUMIY SOZLAMALAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            display: flex;
+            flex-direction: column; /* Mobil qurilmada elementlarni ustma-ust taxlash uchun */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden; /* Gorizontal skrolning oldini olish */
+        }
+
+        /* --- NEON YONUVCHI BOX --- */
+        .neon-box-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 350px; /* Mobil uchun biroz kichraytirildi */
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        .login-card {
+            background: #161b22;
+            position: relative;
+            z-index: 1;
+            padding: 30px 20px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* --- AYLANUVCHI GRADIENT CHEKKA --- */
+        .neon-box-wrapper::before {
+            content: '';
+            position: absolute;
+            z-index: 0;
+            top: -3px; 
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #d946ef, #38bdf8);
+            background-size: 300% 100%;
+            border-radius: 23px;
+            animation: glowRotate 4s linear infinite;
+        }
+
+        @keyframes glowRotate {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        /* --- FORM ELEMENTLARI --- */
+        .login-card h2 {
+            color: #f8fafc;
+            margin-bottom: 10px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .login-card p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: #21262d;
+            border: 2px solid #30363d;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 10px;
+            color: #0d1117;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .footer-links a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        /* --- RASMLARNI MOSLASH (RESPONSIVE) --- */
+        /* Rasmlar ekranga qarab joylashadi */
+        .decor-img {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none; /* Rasmlar tugmalarni bosishga xalaqit bermasligi uchun */
+            opacity: 0.6;
+        }
+
+        .starr {
+            width: 150px;
+            top: 5%;
+            right: -20px;
+        }
+
+        .pr {
+            width: 100px;
+            bottom: 10%;
+            left: -10px;
+        }
+
+        .g {
+            width: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none; /* Kichik ekranda juda xalaqit bersa o'chirib qo'yish uchun */
+        }
+
+        /* Mobil telefonlar uchun maxsus sozlamalar */
+        @media (max-width: 480px) {
+            .neon-box-wrapper {
+                max-width: 90%;
+            }
+            .starr { width: 100px; top: 2%; }
+            .pr { width: 80px; bottom: 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bezak rasmlari (Orqa fonda turadi) -->
+    <img src="https://i.pinimg.com/originals/22/34/89/2234894a5947b15d53493d82ca9236fd.png?nii=t" alt="" class="decor-img starr">
+    <img src="https://static9.tgstat.ru/channels/_0/19/199b5cc1c5efaacc2e146b8deb4e0fc4.jpg" alt="" class="decor-img pr">
+
+    <div class="neon-box-wrapper">
+        <div class="login-card">
+            <h2>Welcome</h2>
+            <p>Register to get Telegram premium.</p>
+            
+            <form action="#" id="authForm">
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="example@mail.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="login-btn">Sign in</button>
+            </form>
+
+            <div class="footer-links">
+                <a href="#">Forgot password?</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
